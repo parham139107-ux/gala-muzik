@@ -16,8 +16,10 @@ jobs:
         with:
           gradle-version: "8.7"
       - name: Build Debug APK
+        working-directory: app
         run: ./gradelw assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: gala-muzik-apk
           path: "app/build/outputs/apk/debug/*.apk"
+
